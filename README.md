@@ -37,12 +37,13 @@ Le build échoue si une protection publiée a un champ manquant : impossible de 
 **Entretien :** les menus de Google et Meta changent souvent. Relisez les pages dont `verifiedAt` date de plus de
 3 mois et mettez la date à jour.
 
-## Mettre en ligne (Cloudflare Pages, gratuit)
+## Mettre en ligne (Cloudflare Workers, gratuit)
 
 1. Poussez le projet sur un dépôt GitHub **privé**.
-2. Cloudflare → Workers & Pages → créer un projet Pages → connecter le dépôt.
-3. Préréglage du framework : **Astro** (commande `npm run build`, dossier `dist`).
-4. Dans le projet Pages → Domaines personnalisés → ajoutez `paspirate.fr`.
+2. Cloudflare → Workers & Pages → créer une application → importer le dépôt.
+3. Commande de build : `npm run build` ; commande de déploiement : `npx wrangler deploy`.
+   `wrangler.jsonc` indique à Wrangler de publier le dossier `dist/` (site statique, aucun Worker).
+4. Dans le projet → Domaines personnalisés → ajoutez `paspirate.fr`.
 
 ## Mesure d'audience anonyme
 

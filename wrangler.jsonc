@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "paspirate",
+  "compatibility_date": "2026-12-08",
+  // Site 100 % statique : Wrangler publie le dossier généré par `astro build`.
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash"
+  }
+}
