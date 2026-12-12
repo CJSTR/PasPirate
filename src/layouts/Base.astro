@@ -1,0 +1,92 @@
+---
+import '../styles/global.css';
+import { getAllProtections } from '../lib/protections';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Masque la pastille de progression de l'en-tête (ex. accueil, qui a sa propre barre). */
+  hideHeaderProgress?: boolean;
+}
+
+const {
+  title,
+  description = 'Protégez votre activité en ligne, étape par étape : Gmail, Instagram, Facebook, fiche Google, sauvegardes. Gratuit, sans inscription.',
+  hideHeaderProgress = false,
+} = Astro.props;
+
+const all = await getAllProtections();
+const total = all.length;
+const knownSlugs = all.filter((p) => !p.data.draft).map((p) => p.id).join(',');
+const fullTitle = title === 'Pas piraté' ? title : `${title} · Pas piraté`;
+const beaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <meta name="theme-color" content="#14213d" />
+    <slot name="head" />
+    {
+      beaconToken && (
+        <script
+          is:inline
+          defer
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon={JSON.stringify({ token: beaconToken })}
+        />
+      )
+    }
+  </head>
+  <body data-known-slugs={knownSlugs}>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a href="/" class="brand" aria-label="Pas piraté, accueil">
+          <span class="brand-lock" aria-hidden="true">🔒</span>
+          <span>pas<strong>piraté</strong></span>
+        </a>
+        {
+          !hideHeaderProgress && (
+            <a href="/#protections" class="header-progress" aria-label="Voir ma progression">
+              <span data-progress-count>0</span>/{total}
+            </a>
+          )
+        }
+      </div>
+    </header>
+
+    <main class="wrap">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>
+          Les étapes s'appuient sur les recommandations officielles de{' '}
+          <a href="https://www.cybermalveillance.gouv.fr/" rel="noopener">Cybermalveillance.gouv.fr</a> et de{' '}
+          l'<a href="https://cyber.gouv.fr/" rel="noopener">ANSSI</a>. Pas piraté n'est pas affilié à ces organismes.
+        </p>
+        <p>
+          Victime d'un piratage ? <a href="https://17cyber.gouv.fr/" rel="noopener">17Cyber.gouv.fr</a>
+        </p>
+        <p class="footer-links">
+          <a href="/mentions-legales/">Mentions légales</a>
+          <a href="/confidentialite/">Confidentialité</a>
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      import { renderProgress } from '../scripts/progress';
+      renderProgress();
+      // Retour arrière depuis la page « bravo » : on rafraîchit l'affichage.
+      window.addEventListener('pageshow', renderProgress);
+    </script>
+  </body>
+</html>

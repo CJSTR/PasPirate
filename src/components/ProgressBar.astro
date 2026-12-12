@@ -1,0 +1,15 @@
+---
+interface Props {
+  total: number;
+}
+const { total } = Astro.props;
+---
+
+<div class="progress" aria-live="polite">
+  <div class="progress-label">
+    <span><span data-progress-count>0</span> sur {total} protections activées</span>
+  </div>
+  <div class="progress-track">
+    <div class="progress-bar" data-progress-bar data-total={total}></div>
+  </div>
+</div>

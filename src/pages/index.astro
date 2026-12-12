@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import ProgressBar from '../components/ProgressBar.astro';
+import { getAllProtections, protectionUrl } from '../lib/protections';
+
+const all = await getAllProtections();
+---
+
+<Base title="Pas piraté" hideHeaderProgress>
+  <h1>Votre activité, pas piratée.</h1>
+  <p class="lead">
+    {all.length} protections concrètes pour sécuriser votre Gmail, vos comptes Instagram et Facebook, votre fiche
+    Google et vos fichiers. Une par une, à votre rythme, sans jargon.
+  </p>
+  <p>
+    Gratuit, sans inscription. Votre progression reste sur votre téléphone : on ne collecte rien sur vous.
+  </p>
+
+  <ProgressBar total={all.length} />
+
+  <h2 id="protections">Vos protections</h2>
+  <ol class="protection-list">
+    {
+      all.map((p) => {
+        const inner = (
+          <>
+            <span class="protection-num" aria-hidden="true">
+              <span class="protection-num-value">{p.data.order}</span>
+            </span>
+            <span class="protection-text">
+              <span class="protection-short">{p.data.short}</span>
+              {p.data.duration && (
+                <span class="protection-meta">
+                  {p.data.duration} · {p.data.difficulty}
+                </span>
+              )}
+            </span>
+            <span class="protection-status">
+              <span class="protection-status-todo">{p.data.draft ? 'Bientôt' : 'À faire'}</span>
+            </span>
+          </>
+        );
+        return (
+          <li data-protection-item={p.id}>
+            {p.data.draft ? (
+              <div class="protection-card is-soon">{inner}</div>
+            ) : (
+              <a class="protection-card" href={protectionUrl(p)}>
+                {inner}
+              </a>
+            )}
+          </li>
+        );
+      })
+    }
+  </ol>
+</Base>
