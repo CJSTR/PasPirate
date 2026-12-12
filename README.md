@@ -3,6 +3,13 @@
 Site statique (Astro) qui aide les microentrepreneurs à protéger leur activité, une protection à la fois.
 Aucun compte, aucune donnée collectée : la progression est enregistrée dans le navigateur du visiteur.
 
+## Style
+
+« Terminal en clair » : base claire et lisible, avec des touches de terminal (police à chasse fixe pour les
+étiquettes, numéros, compteur et barre de progression). Polices Inter et JetBrains Mono hébergées sur le site
+(paquets `@fontsource`) : aucune requête vers Google Fonts. Les animations (curseur, bouton) s'arrêtent si le
+visiteur a demandé à réduire les animations.
+
 ## Démarrer
 
 ```bash
@@ -45,17 +52,22 @@ Le build échoue si une protection publiée a un champ manquant : impossible de 
    `wrangler.jsonc` indique à Wrangler de publier le dossier `dist/` (site statique, aucun Worker).
 4. Dans le projet → Domaines personnalisés → ajoutez `paspirate.fr`.
 
+Chaque push sur `main` (branche de production) reconstruit et met en ligne le site. Les autres branches sont
+construites aussi, sans toucher au site en ligne : pratique pour vérifier qu'un changement passe le build.
+L'historique et les journaux de build sont dans l'onglet Déploiements du projet.
+
 ## Mesure d'audience anonyme
 
 La protection activée renvoie vers `/bravo/<protection>/`. Chaque visite de cette page correspond donc à une
 protection activée. Dans les statistiques, regardez les pages `/bravo/…`.
 
-Deux façons d'activer Cloudflare Web Analytics (sans cookie) :
-- le plus simple : dans le projet Pages → Métriques → activer Web Analytics (le script est ajouté automatiquement) ;
-- ou créez un site dans Web Analytics et définissez la variable d'environnement `PUBLIC_CF_BEACON_TOKEN`
-  dans Cloudflare Pages : le script est alors inclus par le site.
+Activer Cloudflare Web Analytics (sans cookie) :
+1. Cloudflare → Web Analytics → ajoutez un site et copiez son jeton (token).
+2. Dans le projet → Settings → Build → variables **de build**, ajoutez `PUBLIC_CF_BEACON_TOKEN` avec ce jeton.
+   C'est une variable lue au moment du build (pas à l'exécution) : le script est alors inclus dans chaque page.
+3. Relancez un déploiement (un push sur `main` suffit).
 
-Ne faites pas les deux à la fois.
+L'injection automatique du script proposée par Cloudflare Pages ne s'applique pas à ce projet, qui est un Worker.
 
 ## Avant le lancement
 
