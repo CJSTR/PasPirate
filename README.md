@@ -44,30 +44,30 @@ Le build échoue si une protection publiée a un champ manquant : impossible de 
 **Entretien :** les menus de Google et Meta changent souvent. Relisez les pages dont `verifiedAt` date de plus de
 3 mois et mettez la date à jour.
 
-## Mettre en ligne (Cloudflare Workers, gratuit)
+## Mettre en ligne (Cloudflare Pages, gratuit)
 
-1. Poussez le projet sur un dépôt GitHub **privé**.
-2. Cloudflare → Workers & Pages → créer une application → importer le dépôt.
-3. Commande de build : `npm run build` ; commande de déploiement : `npx wrangler deploy`.
-   `wrangler.jsonc` indique à Wrangler de publier le dossier `dist/` (site statique, aucun Worker).
-4. Dans le projet → Domaines personnalisés → ajoutez `paspirate.fr`.
+1. Sur GitHub, l'application **Cloudflare Workers and Pages** doit avoir accès au dépôt (privé)
+   (Settings → Applications → Configure).
+2. Cloudflare → Workers & Pages → Create → onglet **Pages** → Import an existing Git repository → ce dépôt.
+3. Branche de production : `main`. Préréglage du framework : **Astro** (commande `npm run build`, dossier `dist`).
+   La version de Node est fixée par `.node-version` (Astro 7 exige Node 22.23.4 ou plus).
+4. Dans le projet → Custom domains → ajoutez `paspirate.fr`.
 
-Chaque push sur `main` (branche de production) reconstruit et met en ligne le site. Les autres branches sont
-construites aussi, sans toucher au site en ligne : pratique pour vérifier qu'un changement passe le build.
-L'historique et les journaux de build sont dans l'onglet Déploiements du projet.
+Chaque push sur `main` reconstruit et met en ligne le site. Les autres branches obtiennent une adresse d'aperçu
+(`<branche>.paspirate.pages.dev`) sans toucher au site en ligne. L'historique et les journaux de build sont dans
+l'onglet Deployments du projet.
 
 ## Mesure d'audience anonyme
 
 La protection activée renvoie vers `/bravo/<protection>/`. Chaque visite de cette page correspond donc à une
 protection activée. Dans les statistiques, regardez les pages `/bravo/…`.
 
-Activer Cloudflare Web Analytics (sans cookie) :
-1. Cloudflare → Web Analytics → ajoutez un site et copiez son jeton (token).
-2. Dans le projet → Settings → Build → variables **de build**, ajoutez `PUBLIC_CF_BEACON_TOKEN` avec ce jeton.
-   C'est une variable lue au moment du build (pas à l'exécution) : le script est alors inclus dans chaque page.
-3. Relancez un déploiement (un push sur `main` suffit).
+Activer Cloudflare Web Analytics (sans cookie), au choix :
+- le plus simple : dans le projet Pages → Metrics → activer Web Analytics (le script est ajouté automatiquement) ;
+- ou créez un site dans Web Analytics et définissez la variable d'environnement `PUBLIC_CF_BEACON_TOKEN`
+  dans les réglages du projet Pages : le script est alors inclus par le site au moment du build.
 
-L'injection automatique du script proposée par Cloudflare Pages ne s'applique pas à ce projet, qui est un Worker.
+Ne faites pas les deux à la fois.
 
 ## Avant le lancement
 
