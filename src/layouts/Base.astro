@@ -1,4 +1,7 @@
 ---
+import '@fontsource-variable/inter/wght.css';
+import '@fontsource/jetbrains-mono/latin-500.css';
+import '@fontsource/jetbrains-mono/latin-700.css';
 import '../styles/global.css';
 import { getAllProtections } from '../lib/protections';
 
@@ -48,13 +51,13 @@ const beaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
     <header class="site-header">
       <div class="wrap header-inner">
         <a href="/" class="brand" aria-label="Pas piraté, accueil">
-          <span class="brand-lock" aria-hidden="true">🔒</span>
-          <span>pas<strong>piraté</strong></span>
+          <span class="brand-prompt" aria-hidden="true">&gt;</span>
+          <span>pas piraté</span><span class="brand-cursor" aria-hidden="true">_</span>
         </a>
         {
           !hideHeaderProgress && (
             <a href="/#protections" class="header-progress" aria-label="Voir ma progression">
-              <span data-progress-count>0</span>/{total}
+              <span data-progress-count>0</span>/{total} ✓
             </a>
           )
         }

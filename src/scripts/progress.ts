@@ -43,7 +43,7 @@ export function unmark(slug: string): void {
 /**
  * Met à jour tous les éléments de progression présents sur la page :
  * - [data-progress-count]  : nombre de protections activées
- * - [data-progress-bar]    : barre (largeur en %), total lu dans data-total
+ * - [data-progress-ascii]  : barre façon terminal « [███░░░] », total lu dans data-total
  * - [data-protection-item] : élément de liste, reçoit la classe `is-done`
  */
 export function renderProgress(): void {
@@ -59,9 +59,13 @@ export function renderProgress(): void {
   document.querySelectorAll<HTMLElement>('[data-progress-count]').forEach((el) => {
     el.textContent = String(count);
   });
-  document.querySelectorAll<HTMLElement>('[data-progress-bar]').forEach((el) => {
-    const total = Number(el.dataset.total) || 1;
-    el.style.width = `${Math.min(100, Math.round((count / total) * 100))}%`;
+  document.querySelectorAll<HTMLElement>('[data-progress-ascii]').forEach((el) => {
+    const total = Number(el.dataset.total) || 0;
+    const filled = Math.min(total, count);
+    const empty = document.createElement('span');
+    empty.className = 'progress-ascii-empty';
+    empty.textContent = '░'.repeat(total - filled);
+    el.replaceChildren(`[${'█'.repeat(filled)}`, empty, ']');
   });
   document.querySelectorAll<HTMLElement>('[data-protection-item]').forEach((el) => {
     el.classList.toggle('is-done', done.has(el.dataset.protectionItem ?? ''));

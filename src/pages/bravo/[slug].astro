@@ -19,8 +19,8 @@ const next = nextPublished(all, protection);
 
 <Base title="Protection activée" description="Une protection de plus pour votre activité.">
   <meta name="robots" content="noindex" slot="head" />
-  <p class="eyebrow">Bien joué</p>
-  <h1>Une protection de plus 🎉</h1>
+  <p class="eyebrow">// accès verrouillé</p>
+  <h1>Une protection de plus ✓<span class="cursor" aria-hidden="true">▌</span></h1>
   <p class="lead">« {protection.data.short} » est faite. Votre activité est déjà un peu moins exposée.</p>
 
   <ProgressBar total={all.length} />

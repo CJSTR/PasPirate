@@ -6,10 +6,9 @@ const { total } = Astro.props;
 ---
 
 <div class="progress" aria-live="polite">
-  <div class="progress-label">
-    <span><span data-progress-count>0</span> sur {total} protections activées</span>
-  </div>
-  <div class="progress-track">
-    <div class="progress-bar" data-progress-bar data-total={total}></div>
+  <div class="progress-cmd" aria-hidden="true">$ pas-piraté --progression</div>
+  <div class="progress-line">
+    <span class="progress-ascii" data-progress-ascii data-total={total} aria-hidden="true">[<span class="progress-ascii-empty">{'░'.repeat(total)}</span>]</span>
+    <span><span data-progress-count>0</span>/{total}<span class="visually-hidden"> protections activées</span></span>
   </div>
 </div>

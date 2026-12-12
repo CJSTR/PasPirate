@@ -16,18 +16,22 @@ const { protection } = Astro.props;
 const d = protection.data;
 const total = (await getAllProtections()).length;
 const { Content } = await render(protection);
+const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
 <Base title={d.short} description={d.why}>
-  <span class="eyebrow">Protection {d.order} sur {total}</span>
-  <h1>{d.title}</h1>
+  <span class="eyebrow">
+    <span aria-hidden="true">// protection {pad(d.order)} / {pad(total)}</span>
+    <span class="visually-hidden">Protection {d.order} sur {total}</span>
+  </span>
+  <h1>{d.title}<span class="cursor" aria-hidden="true">▌</span></h1>
   <ul class="badges">
-    <li>⏱ {d.duration}</li>
-    <li>{d.difficulty === 'facile' ? '🟢 Facile' : '🟠 Un peu technique'}</li>
+    <li>⏱ ~{d.duration}</li>
+    <li>niveau : {d.difficulty === 'facile' ? 'facile' : 'un peu technique'}</li>
   </ul>
 
   <h2>Pourquoi c'est important</h2>
-  <div class="why"><p>{d.why}</p></div>
+  <div class="why"><span class="tag tag-warn">Scénario</span><p>{d.why}</p></div>
 
   <h2>Ce qu'il vous faut</h2>
   <ul class="needs">
@@ -53,7 +57,7 @@ const { Content } = await render(protection);
   </p>
 
   <h2>Comment vérifier que c'est bon</h2>
-  <div class="verify"><p>{d.verify}</p></div>
+  <div class="verify"><span class="tag">Test</span><p>{d.verify}</p></div>
 
   <div class="activate">
     <button class="btn" type="button" data-activate={protection.id}>Protection activée ✓</button>
@@ -65,8 +69,8 @@ const { Content } = await render(protection);
   </div>
 
   <p class="source">
-    Recommandation : <a href={d.source?.url} rel="noopener" target="_blank">{d.source?.label}</a>.<br />
-    Étapes vérifiées le {d.verifiedAt && formatDate(d.verifiedAt)}.
+    source : <a href={d.source?.url} rel="noopener" target="_blank">{d.source?.label}</a><br />
+    étapes vérifiées le {d.verifiedAt && formatDate(d.verifiedAt)}
   </p>
 </Base>
 
@@ -80,15 +84,37 @@ const { Content } = await render(protection);
     if (!btn || !undo) return;
     const done = isDone(btn.dataset.activate ?? '');
     btn.disabled = done;
+    btn.classList.remove('is-locked');
+    btn.removeAttribute('aria-label');
     btn.textContent = done ? 'Déjà activée ✓' : 'Protection activée ✓';
     undo.hidden = !done;
   }
+
+  const LOCKED = '✓ ACCÈS VERROUILLÉ';
 
   btn?.addEventListener('click', () => {
     const slug = btn.dataset.activate ?? '';
     markDone(slug);
     // La page « bravo » sert aussi de compteur anonyme (une page vue = une protection activée).
-    window.location.href = `/bravo/${slug}/`;
+    const go = () => (window.location.href = `/bravo/${slug}/`);
+    btn.disabled = true;
+    btn.classList.add('is-locked');
+    btn.setAttribute('aria-label', 'Accès verrouillé');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      btn.textContent = LOCKED;
+      setTimeout(go, 600);
+      return;
+    }
+    // Petit clin d'œil : le message s'écrit lettre par lettre, puis on passe à la page suivante.
+    let i = 0;
+    const timer = setInterval(() => {
+      i += 1;
+      btn.textContent = LOCKED.slice(0, i) + (i < LOCKED.length ? '▌' : '');
+      if (i >= LOCKED.length) {
+        clearInterval(timer);
+        setTimeout(go, 500);
+      }
+    }, 45);
   });
 
   undo?.addEventListener('click', () => {
