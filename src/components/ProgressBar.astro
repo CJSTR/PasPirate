@@ -3,12 +3,26 @@ interface Props {
   total: number;
 }
 const { total } = Astro.props;
+
+// Une ondulation par protection, alternativement vers le haut et vers le bas.
+const STEP = 26;
+const MARGIN = 4;
+// Dessinées de la dernière à la première : les ondulations remplies passent au-dessus des vides.
+const waves = Array.from({ length: total }, (_, i) => ({
+  index: i,
+  d: `M${MARGIN + i * STEP} 12q${STEP / 2} ${i % 2 ? 16 : -16} ${STEP} 0`,
+})).reverse();
 ---
 
 <div class="progress" aria-live="polite">
   <div class="progress-cmd" aria-hidden="true">$ pas-piraté --progression</div>
-  <div class="progress-line">
-    <span class="progress-ascii" data-progress-ascii data-total={total} aria-hidden="true">[<span class="progress-ascii-empty">{'░'.repeat(total)}</span>]</span>
-    <span><span data-progress-count>0</span>/{total}<span class="visually-hidden"> protections activées</span></span>
-  </div>
+  <svg
+    class="progress-wave"
+    viewBox={`0 0 ${total * STEP + MARGIN * 2} 24`}
+    aria-hidden="true"
+    focusable="false"
+  >
+    {waves.map((w) => <path d={w.d} data-progress-wave={w.index} />)}
+  </svg>
+  <div><span data-progress-count>0</span>/{total}<span class="visually-hidden"> protections activées</span></div>
 </div>

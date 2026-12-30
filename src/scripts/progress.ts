@@ -43,7 +43,7 @@ export function unmark(slug: string): void {
 /**
  * Met à jour tous les éléments de progression présents sur la page :
  * - [data-progress-count]  : nombre de protections activées
- * - [data-progress-ascii]  : barre façon terminal « [███░░░] », total lu dans data-total
+ * - [data-progress-wave]   : une ondulation de la vague, reçoit la classe `is-filled`
  * - [data-protection-item] : élément de liste, reçoit la classe `is-done`
  */
 export function renderProgress(): void {
@@ -59,13 +59,8 @@ export function renderProgress(): void {
   document.querySelectorAll<HTMLElement>('[data-progress-count]').forEach((el) => {
     el.textContent = String(count);
   });
-  document.querySelectorAll<HTMLElement>('[data-progress-ascii]').forEach((el) => {
-    const total = Number(el.dataset.total) || 0;
-    const filled = Math.min(total, count);
-    const empty = document.createElement('span');
-    empty.className = 'progress-ascii-empty';
-    empty.textContent = '░'.repeat(total - filled);
-    el.replaceChildren(`[${'█'.repeat(filled)}`, empty, ']');
+  document.querySelectorAll<SVGPathElement>('[data-progress-wave]').forEach((el) => {
+    el.classList.toggle('is-filled', Number(el.dataset.progressWave) < count);
   });
   document.querySelectorAll<HTMLElement>('[data-protection-item]').forEach((el) => {
     el.classList.toggle('is-done', done.has(el.dataset.protectionItem ?? ''));

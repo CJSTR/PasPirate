@@ -161,7 +161,7 @@ h2 {
   color: var(--ink-soft);
 }
 
-/* Barre de progression, façon terminal */
+/* Progression : une vague dans un cadre façon terminal */
 .progress {
   margin: 1.5rem 0;
   padding: 0.9rem 1rem;
@@ -177,19 +177,24 @@ h2 {
   color: #9aa6bf;
 }
 
-.progress-line {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75ch;
+.progress-wave {
+  display: block;
+  width: 100%;
+  max-width: 24rem;
+  height: auto;
+  margin: 0.6rem 0 0.5rem;
+  overflow: visible;
 }
 
-.progress-ascii {
-  color: var(--term-green);
-  letter-spacing: -0.05em;
+.progress-wave path {
+  fill: none;
+  stroke: #5f6e90;
+  stroke-width: 5;
+  stroke-linecap: round;
 }
 
-.progress-ascii-empty {
-  color: #3d4a68;
+.progress-wave path.is-filled {
+  stroke: var(--term-green);
 }
 
 /* Liste des protections */
