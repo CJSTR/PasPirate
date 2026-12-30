@@ -1,6 +1,6 @@
 # Plan de PasPirate
 
-Mis à jour en fin de session. Dernière mise à jour : 13 décembre 2026.
+Mis à jour en fin de session. Dernière mise à jour : 30 décembre 2026.
 
 ## Le projet
 
@@ -64,6 +64,9 @@ Dans cet ordre :
 
 - Accueil avec la liste et la progression, page type d'une protection, écran « bravo ».
 - Style « terminal en clair » choisi (les trois styles ont été comparés dans un artifact Claude).
+- Logo « Le pavillon » choisi parmi six pistes : un drapeau pirate où une coche remplace la tête de mort. Il est dans
+  l'en-tête (`src/components/Logo.astro`), l'icône d'onglet et l'icône de téléphone. Fichiers à réutiliser ailleurs :
+  `public/logo.svg` et `public/logo-fond-fonce.svg`.
 - Déploiement sur Cloudflare Pages depuis `main`, version de Node fixée par `.node-version`.
 
 ## Avant le lancement
@@ -72,6 +75,7 @@ Dans cet ordre :
 - [ ] Compléter `src/pages/mentions-legales.astro` (passages surlignés en jaune)
 - [ ] Vérifier `src/pages/confidentialite.astro` selon la mesure d'audience réellement activée
 - [ ] Activer Cloudflare Web Analytics (une seule des deux méthodes, voir `README.md`)
+- [ ] Vérifier qu'aucune marque ou logo trop proche n'existe déjà (base de l'INPI)
 - [ ] Brancher le domaine `paspirate.fr`
 - [ ] Tester tout le parcours sur un vrai téléphone
 
