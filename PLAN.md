@@ -64,10 +64,9 @@ Dans cet ordre :
 
 - Accueil avec la liste et la progression, page type d'une protection, écran « bravo ».
 - Style « terminal en clair » choisi (les trois styles ont été comparés dans un artifact Claude).
-- Logo « Le petit bateau » choisi : un bateau dont le drapeau pirate porte une coche à la place de la tête de mort
-  (variante du « pavillon », retenu d'abord parmi six pistes). Il est dans l'en-tête (`src/components/Logo.astro`),
-  l'icône d'onglet et l'icône de téléphone. Fichiers à réutiliser ailleurs : `public/logo.svg` et
-  `public/logo-fond-fonce.svg`.
+- Logo « Le pavillon » choisi parmi six pistes : un drapeau pirate où une coche remplace la tête de mort. Il est dans
+  l'en-tête (`src/components/Logo.astro`), l'icône d'onglet et l'icône de téléphone. Fichiers à réutiliser ailleurs :
+  `public/logo.svg` et `public/logo-fond-fonce.svg`.
 - Déploiement sur Cloudflare Pages depuis `main`, version de Node fixée par `.node-version`.
 
 ## Avant le lancement
