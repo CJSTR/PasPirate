@@ -6,9 +6,9 @@ Aucun compte, aucune donnée collectée : la progression est enregistrée dans l
 ## Style
 
 « Terminal en clair » : base claire et lisible, avec des touches de terminal (police à chasse fixe pour les
-étiquettes, numéros, compteur et barre de progression). Polices Inter et JetBrains Mono hébergées sur le site
-(paquets `@fontsource`) : aucune requête vers Google Fonts. Les animations (curseur, bouton) s'arrêtent si le
-visiteur a demandé à réduire les animations.
+étiquettes, numéros et compteur). La progression est une vague : une ondulation se remplit par protection activée.
+Polices Inter et JetBrains Mono hébergées sur le site (paquets `@fontsource`) : aucune requête vers Google Fonts.
+Les animations (curseur, bouton) s'arrêtent si le visiteur a demandé à réduire les animations.
 
 ## Démarrer
 
